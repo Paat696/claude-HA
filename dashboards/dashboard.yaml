@@ -8,6 +8,15 @@ views:
     max_columns: 3
     sections:
       - type: grid
+        column_span: 3
+        cards:
+          - type: markdown
+            text_only: true
+            grid_options: {columns: full}
+            content: |
+              ## {% set h = now().hour %}{{ 'Guten Morgen' if 5 <= h < 11 else 'Guten Abend' if h >= 18 or h < 5 else 'Hallo' }}
+              {{ now().strftime('%d.%m.%Y') }}{% set m = state_attr('calendar.muellkalender','message') %}{% if m %} · Nächste Abholung: {{ m }}{% endif %}
+      - type: grid
         cards:
           - type: heading
             heading: Bad
@@ -16,6 +25,33 @@ views:
             entity: climate.badheizung
             features:
               - type: climate-hvac-modes
+          - type: button
+            name: Duschen
+            icon: mdi:shower
+            grid_options: {columns: 4, rows: 2}
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_temperature
+              target: {entity_id: climate.badheizung}
+              data: {temperature: 23}
+          - type: button
+            name: Normal
+            icon: mdi:home-thermometer
+            grid_options: {columns: 4, rows: 2}
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_temperature
+              target: {entity_id: climate.badheizung}
+              data: {temperature: 20}
+          - type: button
+            name: Sparen
+            icon: mdi:leaf
+            grid_options: {columns: 4, rows: 2}
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_temperature
+              target: {entity_id: climate.badheizung}
+              data: {temperature: 17}
       - type: grid
         cards:
           - type: heading
@@ -47,3 +83,16 @@ views:
             icon: mdi:cart
           - type: todo-list
             entity: todo.zuhause
+  - title: Bad
+    path: bad
+    icon: mdi:shower
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Verlauf 24 Stunden
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - climate.badheizung
