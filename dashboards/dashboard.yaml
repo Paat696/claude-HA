@@ -1,3 +1,4 @@
+# Platzhalter-IDs (Bad, Spotify, Müll, Bring) später an deine anpassen
 title: Zuhause
 views:
   - title: Übersicht
@@ -9,14 +10,19 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Heizung
+            heading: Bad
             icon: mdi:radiator
-          # Entity-ID an dein BSEED-Thermostat anpassen
           - type: thermostat
-            entity: climate.bseed_thermostat
+            entity: climate.badheizung
             features:
               - type: climate-hvac-modes
-
+      - type: grid
+        cards:
+          - type: heading
+            heading: Musik
+            icon: mdi:spotify
+          - type: media-control
+            entity: media_player.spotify
       - type: grid
         cards:
           - type: heading
@@ -25,19 +31,19 @@ views:
           - type: weather-forecast
             entity: weather.forecast_home
             forecast_type: daily
-
       - type: grid
         cards:
           - type: heading
-            heading: Schnellzugriff
-            icon: mdi:gesture-tap
-          - type: tile
-            entity: sun.sun
-            name: Sonne
-          # Platzhalter: eigene Geräte eintragen, dann "#" entfernen
-          # - type: tile
-          #   entity: light.wohnzimmer
-          #   name: Licht Wohnzimmer
-          # - type: tile
-          #   entity: sensor.wohnzimmer_temperatur
-          #   name: Temperatur
+            heading: Müll
+            icon: mdi:trash-can
+          - type: calendar
+            entities:
+              - calendar.muellkalender
+            initial_view: listWeek
+      - type: grid
+        cards:
+          - type: heading
+            heading: Einkaufen
+            icon: mdi:cart
+          - type: todo-list
+            entity: todo.zuhause

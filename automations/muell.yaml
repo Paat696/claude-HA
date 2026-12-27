@@ -1,0 +1,12 @@
+# Erinnert am Vorabend um 18 Uhr (für ganztägige Kalendereinträge)
+alias: Müll rausstellen
+triggers:
+  - trigger: calendar
+    entity_id: calendar.muellkalender
+    event: start
+    offset: "-06:00:00"
+actions:
+  - action: notify.mobile_app_DEIN_HANDY
+    data:
+      title: Müll rausstellen
+      message: "Morgen: {{ trigger.calendar_event.summary }}"
