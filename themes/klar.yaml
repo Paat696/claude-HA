@@ -1,0 +1,27 @@
+Klar:
+  primary-font-family: '-apple-system, BlinkMacSystemFont, "Inter", Roboto, sans-serif'
+  ha-font-family-body: '-apple-system, BlinkMacSystemFont, "Inter", Roboto, sans-serif'
+  ha-card-border-radius: "22px"
+  ha-card-border-width: "0px"
+  ha-card-box-shadow: "none"
+  modes:
+    light:
+      primary-color: "#007AFF"
+      accent-color: "#FF9500"
+      primary-background-color: "#F2F2F7"
+      secondary-background-color: "#F2F2F7"
+      card-background-color: "#FFFFFF"
+      primary-text-color: "#1C1C1E"
+      secondary-text-color: "#6C6C70"
+      app-header-background-color: "#F2F2F7"
+      app-header-text-color: "#1C1C1E"
+    dark:
+      primary-color: "#0A84FF"
+      accent-color: "#FF9F0A"
+      primary-background-color: "#000000"
+      secondary-background-color: "#000000"
+      card-background-color: "#1C1C1E"
+      primary-text-color: "#FFFFFF"
+      secondary-text-color: "#98989F"
+      app-header-background-color: "#000000"
+      app-header-text-color: "#FFFFFF"

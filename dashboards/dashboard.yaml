@@ -1,0 +1,43 @@
+title: Zuhause
+views:
+  - title: Übersicht
+    path: uebersicht
+    icon: mdi:home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Heizung
+            icon: mdi:radiator
+          # Entity-ID an dein BSEED-Thermostat anpassen
+          - type: thermostat
+            entity: climate.bseed_thermostat
+            features:
+              - type: climate-hvac-modes
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wetter
+            icon: mdi:weather-partly-cloudy
+          - type: weather-forecast
+            entity: weather.forecast_home
+            forecast_type: daily
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Schnellzugriff
+            icon: mdi:gesture-tap
+          - type: tile
+            entity: sun.sun
+            name: Sonne
+          # Platzhalter: eigene Geräte eintragen, dann "#" entfernen
+          # - type: tile
+          #   entity: light.wohnzimmer
+          #   name: Licht Wohnzimmer
+          # - type: tile
+          #   entity: sensor.wohnzimmer_temperatur
+          #   name: Temperatur
